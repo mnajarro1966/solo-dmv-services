@@ -592,6 +592,25 @@ margin-top:20px;
 </head>
 
 <body>
+<aside id="holiday-notice" aria-label="Holiday closure notice" style="background:#17130a;color:#fff;text-align:center;padding:18px 16px;border-bottom:2px solid #D4AF37;line-height:1.6;">
+  <strong style="color:gold;font-size:1.3rem;">🎄 HOLIDAY CLOSURE / CIERRE POR VACACIONES</strong><br>
+  <span lang="en">Closed December 9, 2026 – January 7, 2027. Reopening January 8, 2027.<br>Merry Christmas and Happy New Year!</span><br>
+  <span lang="es">Cerrados del 9 de diciembre de 2026 al 7 de enero de 2027. Reabrimos el 8 de enero de 2027.<br>¡Feliz Navidad y Próspero Año Nuevo!</span>
+</aside>
+<script>
+(function(){
+  function refreshHolidayNotice(){
+    const day = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const part = type => day.find(p=>p.type===type).value;
+    const date = part('year')+'-'+part('month')+'-'+part('day');
+    document.getElementById('holiday-notice').hidden = date >= '2027-01-08';
+    const hours = document.querySelector('.business-hours');
+    if(hours) hours.hidden = date >= '2026-12-09' && date < '2027-01-08';
+  }
+  document.addEventListener('DOMContentLoaded',refreshHolidayNotice);
+  setInterval(refreshHolidayNotice,60000);
+})();
+</script>
 
 <section class="hero">
 
